@@ -1,0 +1,25 @@
+### 1. Testar a Geração do Boleto
+POST http://localhost:7071/api/barcode-generate
+Content-Type: application/json
+
+{
+    "dataVencimento": "2025-04-10",
+    "valor": 102
+}
+
+### 2. Testar a Validação do Boleto (Sucesso)
+# Peguei a data e o valor do teste acima e simulei como o gerador montaria a string de 44 caracteres
+POST http://localhost:7071/api/barcode-validate
+Content-Type: application/json
+
+{
+    "barcode": "00820250410000010200000000000000000000000000"
+}
+
+### 3. Testar a Validação do Boleto (Erro de Tamanho)
+POST http://localhost:7071/api/barcode-validate
+Content-Type: application/json
+
+{
+    "barcode": "0082025041000"
+}
